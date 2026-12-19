@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.igormayachenkov.fleet.data.FridgeState
-import ru.igormayachenkov.fleet.database
+import ru.igormayachenkov.fleet.model
 import ru.igormayachenkov.fleet.ui.theme.CathouseTheme
 import kotlin.coroutines.coroutineContext
 
@@ -23,7 +23,7 @@ import kotlin.coroutines.coroutineContext
 fun AppContent(){
     // Returns a scope that's cancelled when F is removed from composition
     val coroutineScope = rememberCoroutineScope()
-    val dao = remember { database.fridgeStateDao() }
+    val dao = remember { model.database.fridgeStateDao() }
     //val fridgeStates by database.fridgeStateDao().observeAll().collectAsState(emptyList())
     val fridgeSize by dao.observeCount().collectAsState(0)
     CathouseTheme {
@@ -34,8 +34,8 @@ fun AppContent(){
 
                 Button(onClick = {
                     coroutineScope.launch {
-                        delay(1_000)
-                        dao.insertOne(FridgeState(System.currentTimeMillis(), 25f, -13f, 1, null))
+                        val changes = model.fridgeNetwork.downloadChanges()
+                        dao.insertAll(changes)
                     }
                 }) {
                     Text("Insert random")

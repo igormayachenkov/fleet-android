@@ -4,10 +4,17 @@ import android.app.Application
 import android.util.Log
 import androidx.room3.Room
 import ru.igormayachenkov.fleet.data.FleetDatabase
+import ru.igormayachenkov.fleet.data.FridgeNetwork
+import ru.igormayachenkov.fleet.data.FridgeNetworkFake
 import kotlin.jvm.java
 
-private lateinit var _database: FleetDatabase
-val database : FleetDatabase get() = _database
+// CUSTOM DI
+data class Model(
+    val database: FleetDatabase,
+    val fridgeNetwork: FridgeNetwork
+)
+private lateinit var _model: Model
+val model : Model get() = _model
 
 class App : Application() {
     companion object{ private const val TAG="myapp.App"}
@@ -16,9 +23,11 @@ class App : Application() {
         super.onCreate()
         Log.w(TAG,"onCreate")
 
-        // Create database
-        _database = Room.databaseBuilder(this, FleetDatabase::class.java, "Fleet.db").build()
-
-
+        _model = Model(
+            // Create database
+            database = Room.databaseBuilder(this, FleetDatabase::class.java, "Fleet.db").build(),
+            // Network data source
+            fridgeNetwork = FridgeNetworkFake()
+        )
     }
 }
