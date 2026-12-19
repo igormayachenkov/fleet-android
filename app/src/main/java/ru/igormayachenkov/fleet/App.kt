@@ -6,6 +6,7 @@ import androidx.room3.Room
 import ru.igormayachenkov.fleet.data.FleetDatabase
 import ru.igormayachenkov.fleet.data.FridgeNetwork
 import ru.igormayachenkov.fleet.data.FridgeNetworkFake
+import ru.igormayachenkov.fleet.data.FridgeNetworkImpl
 import kotlin.jvm.java
 
 // CUSTOM DI
@@ -27,7 +28,8 @@ class App : Application() {
             // Create database
             database = Room.databaseBuilder(this, FleetDatabase::class.java, "Fleet.db").build(),
             // Network data source
-            fridgeNetwork = FridgeNetworkFake()
+//            fridgeNetwork = FridgeNetworkFake()
+            fridgeNetwork = FridgeNetworkImpl("188.120.249.76",8888)
         )
     }
 }
