@@ -23,6 +23,9 @@ interface FridgeStateDao {
     @Query("SELECT count(*) FROM fridge")
     fun observeCount(): Flow<Int>
 
+    @Query("SELECT MAX(time) FROM fridge")
+    suspend fun maxTime(): Long
+
     /**
      * Insert or update items in the database. If an item already exists, replace it.
      *

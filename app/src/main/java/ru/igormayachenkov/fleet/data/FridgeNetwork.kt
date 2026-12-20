@@ -1,5 +1,8 @@
 package ru.igormayachenkov.fleet.data
 
 interface FridgeNetwork {
-    suspend fun downloadChanges() :  List<FridgeState>
+    /**
+     * Download new data from the last loaded time
+     */
+    suspend fun downloadChanges(from:Long, to:Long?) :  List<FridgeState>
 }

@@ -1,5 +1,7 @@
 package ru.igormayachenkov.fleet.ui
 
+import android.provider.Settings
+import android.util.Log
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -17,7 +19,11 @@ import kotlinx.coroutines.launch
 import ru.igormayachenkov.fleet.data.FridgeState
 import ru.igormayachenkov.fleet.model
 import ru.igormayachenkov.fleet.ui.theme.CathouseTheme
+import java.util.Date
 import kotlin.coroutines.coroutineContext
+import kotlin.time.Clock
+
+private const val TAG="myapp.AppContent"
 
 @Composable
 fun AppContent(){
@@ -34,11 +40,20 @@ fun AppContent(){
 
                 Button(onClick = {
                     coroutineScope.launch {
-                        val changes = model.fridgeNetwork.downloadChanges()
-                        dao.insertAll(changes)
+                        try {
+                            val maxTime = dao.maxTime()
+                            val changes = model.fridgeNetwork.downloadChanges(
+                                from = maxTime,//System.currentTimeMillis() - 300_000,
+                                to = null
+                            )
+                            Log.w(TAG,"changes: $changes")
+                            dao.insertAll(changes)
+                        }catch (e: Exception){
+                            Log.e(TAG,"load",e)
+                        }
                     }
                 }) {
-                    Text("Insert random")
+                    Text("Load changes")
                 }
 
             }
