@@ -41,7 +41,7 @@ private fun generateInitialData(): FridgeData {
     val interval = 3_600_000 * 12
 
     // TIME RANGE
-    val timeMax = System.currentTimeMillis() + 60_000
+    val timeMax = System.currentTimeMillis() + 600_000
     val timeMin = timeMax - interval
     return FridgeData(
         time = LongRange(start = timeMin, endInclusive = timeMax),

@@ -86,4 +86,7 @@ private fun JSONArray.floatOrNull(index: Int) : Float? =
     }
 
 private fun JSONArray.intOrNull(index: Int) : Int? = try{  getInt(index) }catch(_: JSONException){ null }
-private fun JSONArray.stringOrNull(index: Int) : String? = try{  getString(index) }catch(_: JSONException){ null }
+private fun JSONArray.stringOrNull(index: Int) : String? {
+    val str = optString(index)
+    return if(str=="null") null else str
+}
