@@ -23,55 +23,58 @@ class FridgeNetImpl(
 
         withContext(Dispatchers.IO){
             val socket = Socket()
-            //try {
-                // Get address
-                val socketAddress = InetSocketAddress(host, port)
+            // Get address
+            val socketAddress = InetSocketAddress(host, port)
 
-                // Connect
-                socket.connect(socketAddress)
-                Log.d(TAG,"socket connected")
+            // Connect
+            socket.connect(socketAddress)
+            Log.d(TAG,"socket connected")
 
-                // Send
-                val request:ByteArray = requestStr.toByteArray(Charsets.UTF_8)
-                socket.getOutputStream().write(request)
-                Log.d(TAG,"request is sent")
+            // Send
+            val request:ByteArray = requestStr.toByteArray(Charsets.UTF_8)
+            socket.getOutputStream().write(request)
+            Log.d(TAG,"request is sent")
 
-                // Receive
-                //val response = ByteArray(1_000_000)
-                val response = ByteArray(1_000_000)
-                val n = socket.getInputStream().read(response)
-                val responseStr = response.decodeToString(endIndex = n)
-                Log.d(TAG,"$n bytes is received: '$responseStr'")
+            // Receive
+            val input = socket.getInputStream()
+            //val response = ByteArray(1_000_000)
+            val bufSIZE = 1_000_000
+            val response = ByteArray(bufSIZE) // buffer
+            var len = 0
+            while(true) {
+                val n = input.read(response,len,bufSIZE-len)
+                if(n<0) break
+                len += n
+                Log.d(TAG, "$n bytes is received (total: $len)")
+            }
 
-                // Close the socket
-                socket.close()
+            // Close the socket
+            socket.close()
 
-                // Parse to JSON
-                val json = JSONObject(responseStr)
-                Log.d(TAG,"JSON: $json")
+            // Parse to string
+            val responseStr = response.decodeToString(endIndex = len)
+            Log.d(TAG,"string: $responseStr")
 
-                // Parse the result data
-                if(json.has("error"))
-                    throw Exception(json.getString("error"))
-                json.getJSONArray("data").let{ data ->
-                    for(i in 0 until data.length()){
-                        data.getJSONArray(i).apply {
-                            result.add( Fridge(
-                                time  = getLong     (0),
-                                cold  = floatOrNull (1),
-                                frost = floatOrNull (2),
-                                engine= intOrNull   (3),
-                                event = stringOrNull(4)
-                            ))
-                        }
+            // Parse to JSON
+            val json = JSONObject(responseStr)
+            Log.d(TAG,"JSON: $json")
+
+            // Parse the result data
+            if(json.has("error"))
+                throw Exception(json.getString("error"))
+            json.getJSONArray("data").let{ data ->
+                for(i in 0 until data.length()){
+                    data.getJSONArray(i).apply {
+                        result.add( Fridge(
+                            time  = getLong     (0),
+                            cold  = floatOrNull (1),
+                            frost = floatOrNull (2),
+                            engine= intOrNull   (3),
+                            event = stringOrNull(4)
+                        ))
                     }
                 }
-
-                //delay(1000)
-
-//            }catch(e: Exception){
-//                Log.e(TAG,"downloadChanges",e)
-//            }
+            }
         }
         return result
     }
