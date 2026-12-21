@@ -4,17 +4,16 @@ import androidx.room3.Dao
 import androidx.room3.Delete
 import androidx.room3.Insert
 import androidx.room3.Query
-import androidx.room3.Upsert
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface FridgeStateDao {
+interface FridgeDao {
     /**
      * Observes list of items.
      * @return all tasks.
      */
     @Query("SELECT * FROM fridge")
-    fun observeAll(): Flow<List<FridgeState>>
+    fun observeAll(): Flow<List<Fridge>>
 
     /**
      * Observes items number
@@ -32,15 +31,15 @@ interface FridgeStateDao {
      * @param items the items to be inserted or updated.
      */
     @Insert
-    suspend fun insertAll(items: List<FridgeState>)
+    suspend fun insertAll(items: List<Fridge>)
 
     @Insert
-    suspend fun insertOne(item: FridgeState)
+    suspend fun insertOne(item: Fridge)
 
 
     @Delete
-    suspend fun delete(item: FridgeState)
+    suspend fun delete(item: Fridge)
 
     @Query("SELECT * FROM fridge")
-    suspend fun getAll(): List<FridgeState>
+    suspend fun getAll(): List<Fridge>
 }

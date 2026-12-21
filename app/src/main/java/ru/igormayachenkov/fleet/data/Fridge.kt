@@ -4,7 +4,7 @@ import androidx.room3.Entity
 import androidx.room3.PrimaryKey
 
 @Entity(tableName = "fridge")
-data class FridgeState (
+data class Fridge (
     @PrimaryKey val time: Long,
     val cold  : Float?,
     val frost : Float?,

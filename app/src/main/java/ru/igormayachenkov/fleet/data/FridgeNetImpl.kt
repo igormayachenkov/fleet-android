@@ -2,7 +2,6 @@ package ru.igormayachenkov.fleet.data
 
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONException
@@ -10,17 +9,17 @@ import org.json.JSONObject
 import java.net.InetSocketAddress
 import java.net.Socket
 
-class FridgeNetworkImpl(
+class FridgeNetImpl(
     val host: String,
     val port: Int
-) : FridgeNetwork {
+) : FridgeNet {
     companion object{ private const val TAG="myapp.FridgeNetImpl"}
 
-    override suspend fun downloadChanges(from: Long, to: Long?): List<FridgeState> {
+    override suspend fun downloadChanges(from: Long, to: Long?): List<Fridge> {
         var requestStr = "fhome_get from:$from"
         if(to!=null) requestStr  += " to:$to"
 
-        val result = ArrayList<FridgeState>()
+        val result = ArrayList<Fridge>()
 
         withContext(Dispatchers.IO){
             val socket = Socket()
@@ -57,7 +56,7 @@ class FridgeNetworkImpl(
                 json.getJSONArray("data").let{ data ->
                     for(i in 0 until data.length()){
                         data.getJSONArray(i).apply {
-                            result.add( FridgeState(
+                            result.add( Fridge(
                                 time  = getLong     (0),
                                 cold  = floatOrNull (1),
                                 frost = floatOrNull (2),
