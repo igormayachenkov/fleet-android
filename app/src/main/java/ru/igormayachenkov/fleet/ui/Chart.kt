@@ -64,7 +64,7 @@ fun Chart(fridgeData: FridgeData){
                     val frostPt = Offset(x, sy * frost)
                     //drawLine(Color.Green, Offset(x, 0f), frostPt, strokeWidth = 3f)
                     frostPrev?.let {
-                        drawLine(Color.Green, it, frostPt, strokeWidth = 5f)
+                        drawLine(Color(0xFF87CEEB), it, frostPt, strokeWidth = 5f)
                     }
                     frostPrev = frostPt
                 }

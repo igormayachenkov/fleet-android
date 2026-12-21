@@ -1,5 +1,6 @@
 package ru.igormayachenkov.fleet.ui
 
+import android.util.Log
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +27,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
 
 private const val TAG="myapp.AppContent"
 
@@ -54,6 +56,11 @@ fun AppContent(){
                 // Controls row
                 Column(Modifier.fillMaxWidth()) {
                     Button(onClick = {
+                        coroutineScope.launch {
+                            model.fridgeRepo.loadData()
+                        }
+
+
 //                        coroutineScope.launch {
 //                            try {
 //                                val maxTime = dao.maxTime()

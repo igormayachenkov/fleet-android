@@ -8,5 +8,6 @@ interface FridgeRepo {
     val dataFlow : StateFlow<FridgeData>
 
     // ACTIONS
+    suspend fun loadData()
 
 }

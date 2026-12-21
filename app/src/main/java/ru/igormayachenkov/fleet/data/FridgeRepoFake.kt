@@ -9,13 +9,15 @@ class FridgeRepoFake : FridgeRepo {
     private val dataStateFlow = MutableStateFlow(generateFakeData() )
 
     override val dataFlow = dataStateFlow.asStateFlow()
+    override suspend fun loadData() {
+    }
 }
 
 private fun generateFakeData(): FridgeData {
     val N = 10
+    val interval = 300_000 // 300 seconds
 
     // TIME RANGE
-    val interval = 300_000 // 300 seconds
     val timeMin = System.currentTimeMillis()-interval
     var time = timeMin + 1
     val timeStep: Int = interval/N
