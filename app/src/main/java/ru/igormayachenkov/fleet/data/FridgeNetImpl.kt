@@ -57,7 +57,7 @@ class FridgeNetImpl(
 
             // Parse to JSON
             val json = JSONObject(responseStr)
-            Log.d(TAG,"JSON: $json")
+            //Log.d(TAG,"JSON:   $json")
 
             // Parse the result data
             if(json.has("error"))

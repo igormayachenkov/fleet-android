@@ -24,9 +24,9 @@ private const val TAG="myapp.AppContent"
 fun AppContent(){
     // Returns a scope that's cancelled when F is removed from composition
     val coroutineScope = rememberCoroutineScope()
-    val dao = remember { model.database.fridgeDao() }
+    //val dao = remember { model.database.fridgeDao() }
     //val fridgeStates by database.fridgeStateDao().observeAll().collectAsState(emptyList())
-    val fridgeSize by dao.observeCount().collectAsState(0)
+    val fridgeData by model.fridgeRepo.dataFlow.collectAsState()
 
     CathouseTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -37,26 +37,26 @@ fun AppContent(){
 
                 // Graph row
                 Column(Modifier.weight(1f).fillMaxWidth()) {
-                    Text(text = "Fridge table size: $fridgeSize")
-
+                    Text(text = "Fridge data size: ${fridgeData.data.size}")
+                    Text(text = fridgeData.toString())
                 }
 
                 // Controls row
                 Column(Modifier.weight(1f).fillMaxWidth()) {
                     Button(onClick = {
-                        coroutineScope.launch {
-                            try {
-                                val maxTime = dao.maxTime()
-                                val changes = model.fridgeNetwork.downloadChanges(
-                                    from = maxTime,//System.currentTimeMillis() - 300_000,
-                                    to = null
-                                )
-                                Log.w(TAG, "changes: $changes")
-                                dao.insertAll(changes)
-                            } catch (e: Exception) {
-                                Log.e(TAG, "load", e)
-                            }
-                        }
+//                        coroutineScope.launch {
+//                            try {
+//                                val maxTime = dao.maxTime()
+//                                val changes = model.fridgeNetwork.downloadChanges(
+//                                    from = maxTime,//System.currentTimeMillis() - 300_000,
+//                                    to = null
+//                                )
+//                                Log.w(TAG, "changes: $changes")
+//                                dao.insertAll(changes)
+//                            } catch (e: Exception) {
+//                                Log.e(TAG, "load", e)
+//                            }
+//                        }
                     }) {
                         Text("Load changes")
                     }

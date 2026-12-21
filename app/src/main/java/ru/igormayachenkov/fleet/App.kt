@@ -6,12 +6,15 @@ import androidx.room3.Room
 import ru.igormayachenkov.fleet.data.FleetDatabase
 import ru.igormayachenkov.fleet.data.FridgeNet
 import ru.igormayachenkov.fleet.data.FridgeNetImpl
+import ru.igormayachenkov.fleet.data.FridgeRepo
+import ru.igormayachenkov.fleet.data.FridgeRepoFake
 import kotlin.jvm.java
 
 // CUSTOM DI
 data class Model(
     val database: FleetDatabase,
-    val fridgeNetwork: FridgeNet
+    val fridgeNetwork: FridgeNet,
+    val fridgeRepo: FridgeRepo
 )
 private lateinit var _model: Model
 val model : Model get() = _model
@@ -28,7 +31,9 @@ class App : Application() {
             database = Room.databaseBuilder(this, FleetDatabase::class.java, "Fleet.db").build(),
             // Network data source
 //            fridgeNetwork = FridgeNetworkFake()
-            fridgeNetwork = FridgeNetImpl("188.120.249.76",8888)
+            fridgeNetwork = FridgeNetImpl("188.120.249.76",8888),
+            // Repo
+            fridgeRepo = FridgeRepoFake()
         )
     }
 }
