@@ -16,21 +16,19 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.sp
-import ru.igormayachenkov.fleet.data.FridgeData
-import java.util.Date
 
 private const val TAG="myapp.Chart"
 
 @Composable
-fun Chart(fridgeData: FridgeData){
+fun Chart(chartState: ChartState){
     val measurer = rememberTextMeasurer()
     Canvas(modifier = Modifier.fillMaxSize()) {
         // BACKGROUND
         drawRect(color=Color(0xff000000))
 
         // SCALE
-        val t0 = fridgeData.time.first
-        val interval = fridgeData.time.last - fridgeData.time.first
+        val t0 = chartState.timeRange.first
+        val interval = chartState.timeRange.last - chartState.timeRange.first
         val sx = size.width / interval.toFloat() // about 0.004f
         val sy = - size.height/ 40f // range in degrees
 
@@ -49,7 +47,7 @@ fun Chart(fridgeData: FridgeData){
             // Vertical (hour) lines
             var t = t0/3_600_000*3_600_000 // it cuts the tail (minutes)
             val calendar = Calendar.getInstance()
-            while(t<fridgeData.time.last){
+            while(t < chartState.timeRange.last){
                 // Hour line
                 val x = sx * (t-t0).toFloat()
                 if(x>0) drawVerticalLine(x, Color.DarkGray)
@@ -57,7 +55,7 @@ fun Chart(fridgeData: FridgeData){
                 // Hour label
                 calendar.timeInMillis = t
                 val h = calendar.get(Calendar.HOUR_OF_DAY)
-                Log.d(TAG, "hour: $h")
+                //Log.d(TAG, "hour: $h")
                 drawText(measurer, h.toString(), Offset(x, 0f),
                     TextStyle(color = Color.Gray, fontSize = 10.sp)
                 )
@@ -70,7 +68,7 @@ fun Chart(fridgeData: FridgeData){
             // Cold
             var coldPrev:Offset?=null
             var frostPrev: Offset?=null
-            fridgeData.data.forEach { frige->
+            chartState.data.forEach { frige->
                 // Time (x-axis)
                 val x = sx * (frige.time-t0).toFloat()
 

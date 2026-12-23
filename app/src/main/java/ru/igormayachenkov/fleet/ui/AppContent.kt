@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -33,11 +34,12 @@ private const val TAG="myapp.AppContent"
 
 @Composable
 fun AppContent(){
+    val chartViewModel: ChartViewModel = remember { ChartViewModel(model.fridgeRepo) }
     // Returns a scope that's cancelled when F is removed from composition
     val coroutineScope = rememberCoroutineScope()
     //val dao = remember { model.database.fridgeDao() }
     //val fridgeStates by database.fridgeStateDao().observeAll().collectAsState(emptyList())
-    val fridgeData by model.fridgeRepo.dataFlow.collectAsState()
+    val chartState by chartViewModel.stateFlow.collectAsState()
 
     CathouseTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -46,18 +48,18 @@ fun AppContent(){
                 .fillMaxSize())
             {
                 // Title row
-                Text(text = "Fridge data size: ${fridgeData.data.size}")
+                //Text(text = "Fridge data size: ${fridgeData.data.size}")
 
                 // Chart row
                 Box(Modifier.weight(2f).fillMaxWidth()) {
-                    Chart(fridgeData)
+                    Chart(chartState)
                 }
 
                 // Controls row
                 Column(Modifier.fillMaxWidth()) {
                     Button(onClick = {
                         coroutineScope.launch {
-                            model.fridgeRepo.loadData()
+                            chartViewModel.reloadData()
                         }
 
 

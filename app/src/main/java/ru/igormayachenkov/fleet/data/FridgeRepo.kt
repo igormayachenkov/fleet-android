@@ -5,9 +5,9 @@ import kotlinx.coroutines.flow.StateFlow
 
 interface FridgeRepo {
     // DATA
-    val dataFlow : StateFlow<FridgeData>
+    // no data
 
     // ACTIONS
-    suspend fun loadData()
+    suspend fun loadData(timeRange: LongRange):List<Fridge>
 
 }

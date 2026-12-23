@@ -6,14 +6,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class FridgeRepoFake : FridgeRepo {
-    private val dataStateFlow = MutableStateFlow(generateFakeData() )
 
-    override val dataFlow = dataStateFlow.asStateFlow()
-    override suspend fun loadData() {
+    override suspend fun loadData(timeRange: LongRange): List<Fridge> {
+        return generateFakeData()
     }
 }
 
-private fun generateFakeData(): FridgeData {
+private fun generateFakeData(): List<Fridge> {
     val N = 10
     val interval = 300_000 // 300 seconds
 
@@ -41,8 +40,5 @@ private fun generateFakeData(): FridgeData {
         frost += 1.5f * tempStep * (1.0-Math.random()).toFloat()
     }
 
-    return FridgeData(
-        time = LongRange(start = timeMin, endInclusive = time),
-        data = data
-    )
+    return data
 }
